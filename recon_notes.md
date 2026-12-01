@@ -37,7 +37,7 @@ The Nmap scan revealed several open ports and services on the Metasploitable 2 t
 - Port 22 (SSH) and 21 (FTP) are open, indicating potential remote access services.
 - Port 3306 (MySQL) is open.
 - **Nmap Scan Screenshot:**
-![Nmap Scan](./images/nmap_scan.png)
+![Nmap Scan](./images/nmap_scan.jpeg)
 
 ## 2. DVWA Application Endpoints
 Using Burp Suite and browser navigation, the following main pages and endpoints were mapped:
@@ -60,7 +60,7 @@ Using Burp Suite and browser navigation, the following main pages and endpoints 
 Below is the screenshot of Burp Suite HTTP History showing the intercepted traffic and mapped endpoints:
 
 **Burp Suite HTTP History Screenshot:**
-![Burp Suite History](./images/burp_history.png)
-![Burp Suite History](./images/burp_history2.png)
+![Burp Suite History](./images/burp_history.jpeg)
+![Burp Suite History](./images/burp_history2.jpeg)
 
 *(Note: The screenshot will be uploaded separately in the repository)*
