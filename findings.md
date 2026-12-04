@@ -16,13 +16,13 @@
 **Evidence:** 
 
 **1. HTTP History (Capturing the login and requests):**
-![HTTP History](./images/http_history_login.png)
+![HTTP History](./images/http_history_login.jpeg)
 
 **2. Normal Request (Accessing own basket with ID 6):**
-![Normal Basket 6](./images/normal_basket_6.png)
+![Normal Basket 6](./images/normal_basket_6.jpeg)
 
 **3. IDOR Exploit (Accessing User 1's basket with ID 1):**
-![IDOR Exploit](./images/basket_idor_exploit.png)
+![IDOR Exploit](./images/basket_idor_exploit.jpeg)
 
 **CVSS Score:** 6.5 (Medium) - This vulnerability allows unauthorized access to other users' cart data. While it may not expose critical PII directly in this endpoint, it breaks the principle of least privilege and exposes business/user data.
 
