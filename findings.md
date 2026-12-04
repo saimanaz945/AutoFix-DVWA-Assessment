@@ -1,5 +1,5 @@
 
-# Security Assessment Findings - Task 2
+# Security Assessment Findings - Task 3
 
 ## Finding 1: IDOR - Access Another User's Basket
 
