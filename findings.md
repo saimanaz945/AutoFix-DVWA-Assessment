@@ -28,6 +28,18 @@
 
 ---
 
-## Finding 2: IDOR - Access Another User's Profile Data (TODO)
+## Finding 2: IDOR - Access Other Users' Reviews (PII Exposure)
 
-*(Note: I will add the second finding here once I confirm the User API IDOR).*
+**Description:** The API endpoint `/rest/products/{id}/reviews` does not verify authorization for viewing reviews. An attacker can enumerate product IDs and access reviews posted by other users, which exposes their email addresses (Personally Identifiable Information - PII).
+
+**Steps to Reproduce:**
+1. Login to Juice Shop and navigate to any product's reviews section.
+2. Intercept the request `GET /rest/products/6/reviews` using Burp Suite.
+3. Send the request to Burp Repeater.
+4. Modify the product ID from `6` to `1` in the URL.
+5. Send the request. The response contains reviews authored by `admin@juice-sh.op`, revealing the admin's email address.
+
+**Evidence:**
+![Reviews IDOR Exploit](./images/reviews_idor.jpeg)
+
+**CVSS Score:** 5.3 (Medium) - Exposure of user email addresses (PII) through IDOR, which can lead to phishing attacks or spam.
