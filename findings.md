@@ -68,11 +68,15 @@ As recommended by my supervisor, since the Juice Shop is a pre-built Docker imag
 1. I logged in as Alice (`/login/1`).
 2. I requested Bob's record by changing the URL to `/api/record/2`.
 3. The server returned Bob's private data without checking ownership. This confirmed the IDOR vulnerability.
+4. ![code with idor](./images/before-fix-code.jpeg)
+5. ![exploit idor result](./images/before-fix.jpeg)
 
 **After Fix (Secure):**
 1. I added a server-side ownership check in the code:
    ```python
    if session['user_id'] != record_id:
        return jsonify({"error": "Forbidden: You don't own this record"}), 403
+ 2  ![the code which fix idor](./images/idor-fix-code.jpeg)
+ 3 ![after the idor fix result](./images/idor-fix.jpeg)
    **Video Demo:** [Click here to watch the IDOR Exploit & Fix Demo](
 https://drive.google.com/file/d/1EQz4vi3Xtu9Cb6M8DM5RiWGenisJ8o6U/view?usp=drivesdk)
