@@ -74,3 +74,5 @@ As recommended by my supervisor, since the Juice Shop is a pre-built Docker imag
    ```python
    if session['user_id'] != record_id:
        return jsonify({"error": "Forbidden: You don't own this record"}), 403
+   **Video Demo:** [Click here to watch the IDOR Exploit & Fix Demo](
+https://drive.google.com/file/d/1EQz4vi3Xtu9Cb6M8DM5RiWGenisJ8o6U/view?usp=drivesdk)
