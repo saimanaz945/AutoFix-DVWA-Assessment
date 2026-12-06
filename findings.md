@@ -43,3 +43,34 @@
 ![Reviews IDOR Exploit](./images/reviews_idor.jpeg)
 
 **CVSS Score:** 5.3 (Medium) - Exposure of user email addresses (PII) through IDOR, which can lead to phishing attacks or spam.
+---
+
+## 3. Remediation Plan
+
+To fix the identified IDOR vulnerabilities, the following steps must be taken:
+
+1. **Implement Server-Side Authorization Checks:** The server must verify that the authenticated user has permission to access the requested resource. For example, before returning a basket, check if `session.user_id == basket.user_id`.
+2. **Use Indirect Object References:** Instead of exposing database IDs (like `1`, `2`, `6`) in URLs, use random, unpredictable tokens (like UUIDs) that are mapped to the user's session.
+3. **Enforce Least Privilege:** Ensure that APIs return only the data necessary for the specific user and do not leak PII like email addresses unnecessarily.
+
+---
+
+### Practical Fix Demonstration (Custom Flask App)
+
+As recommended by my supervisor, since the Juice Shop is a pre-built Docker image (a "black box") and cannot be patched directly, I built a small custom Flask application to demonstrate the exploit and the fix practically.
+
+**App Structure:**
+- The app contains a single API endpoint (`/api/record/<id>`) that returns a user record based on the requested ID.
+- It uses Flask's `session` to simulate a real login, so the "logged-in user" is not a hardcoded ID.
+- There are two users in the mock database: Alice (ID 1) and Bob (ID 2).
+
+**Before Fix (Vulnerable):**
+1. I logged in as Alice (`/login/1`).
+2. I requested Bob's record by changing the URL to `/api/record/2`.
+3. The server returned Bob's private data without checking ownership. This confirmed the IDOR vulnerability.
+
+**After Fix (Secure):**
+1. I added a server-side ownership check in the code:
+   ```python
+   if session['user_id'] != record_id:
+       return jsonify({"error": "Forbidden: You don't own this record"}), 403
