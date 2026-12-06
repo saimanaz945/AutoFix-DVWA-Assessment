@@ -22,3 +22,6 @@ The scope of this assessment is limited to the intentionally vulnerable applicat
 3. Login with default credentials (admin / password).
 4. Click "Create / Reset Database" to initialize the lab.
 5. Use Nmap from Kali Linux: `nmap -sV 192.168.239.138`
+6. ## Video Demo
+
+[Click here to watch the IDOR Exploit & Fix Demo](https://drive.google.com/file/d/1EQz4vi3Xtu9Cb6M8DM5RiWGenisJ8o6U/view?usp=drivesdk)
